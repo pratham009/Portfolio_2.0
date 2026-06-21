@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+:root {
+  /* ===== Core palette ===== */
+  --color-void: #0a0e0b;        /* near-black, green undertone — base bg */
+  --color-panel: #0f1410;        /* slightly lifted panel bg */
+  --color-panel-raised: #141a15; /* hover/active panel */
+  --color-line: #232b24;         /* hairline borders */
+  --color-line-bright: #3a473c;  /* emphasized borders */
+
+  --color-signal: #d4ff4f;       /* acid lime — "online" / active state */
+  --color-signal-dim: #8fb33a;   /* dimmed lime for secondary accents */
+  --color-copper: #b87333;       /* copper — literal nod to coil winding work */
+  --color-copper-bright: #d68a45;
+
+  --color-text: #e8e6dd;         /* warm off-white */
+  --color-text-dim: #9aa39b;     /* muted sage-grey secondary text */
+  --color-text-faint: #5a6b5c;   /* tertiary / labels */
+
+  --color-danger: #ff6b5e;
+
+  /* ===== Type ===== */
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-void: var(--color-void);
+  --color-panel: var(--color-panel);
+  --color-panel-raised: var(--color-panel-raised);
+  --color-line: var(--color-line);
+  --color-line-bright: var(--color-line-bright);
+  --color-signal: var(--color-signal);
+  --color-signal-dim: var(--color-signal-dim);
+  --color-copper: var(--color-copper);
+  --color-copper-bright: var(--color-copper-bright);
+  --color-text: var(--color-text);
+  --color-text-dim: var(--color-text-dim);
+  --color-text-faint: var(--color-text-faint);
+  --color-danger: var(--color-danger);
+
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 255, 79, 0.06), transparent),
+    repeating-linear-gradient(
+      0deg,
+      rgba(232, 230, 221, 0.012) 0px,
+      rgba(232, 230, 221, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-bright);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-signal-dim);
+}
+
+/* Focus visibility — accessibility floor */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+/* Utility: grid texture for panels, used sparingly */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(232, 230, 221, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 230, 221, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Infinite scroll animation - right to left */
+@keyframes scroll-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scroll-rtl {
+  animation: scroll-rtl 40s linear infinite;
+}
+
+/* Blinking animation for name */
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.3;
+  }
+}
+
+.blink-text {
+  animation: blink 1s steps(1, start) infinite;
+  letter-spacing: 0.05em;
+  font-weight: 900;
+  text-shadow: 0 0 10px rgba(212, 255, 79, 0.4);
+}
+
+/* Experience card animations */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px var(--color-line), 0 0 20px rgba(212, 255, 79, 0);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px var(--color-signal), 0 0 20px rgba(212, 255, 79, 0.2);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes border-glow {
+  0% {
+    border-color: var(--color-line);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  50% {
+    border-color: var(--color-signal);
+    box-shadow: inset 0 0 10px rgba(212, 255, 79, 0.15), 0 0 15px rgba(212, 255, 79, 0.1);
+  }
+  100% {
+    border-color: var(--color-line);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+}
+
+@keyframes stack-tag-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.experience-card-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.experience-card-hover:hover {
+  border-color: var(--color-signal);
+  background-color: var(--color-panel-raised);
+  box-shadow: 0 20px 40px rgba(212, 255, 79, 0.1), inset 0 0 20px rgba(212, 255, 79, 0.05);
+}
+
+.experience-icon-hover {
+  transition: all 0.4s ease;
+}
+
+.experience-card-hover:hover .experience-icon-hover {
+  animation: icon-pulse 0.6s ease-in-out;
+  border-color: var(--color-signal);
+  background-color: rgba(212, 255, 79, 0.1);
+  text-shadow: 0 0 10px rgba(212, 255, 79, 0.5);
+}
+
+.stack-tag-interactive {
+  transition: all 0.3s ease;
+}
+
+.stack-tag-interactive:hover {
+  border-color: var(--color-signal);
+  background-color: rgba(212, 255, 79, 0.1);
+  color: var(--color-signal);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 255, 79, 0.15);
+}
+
+.bullet-item-animated {
+  animation: float-up 0.5s ease-out forwards;
+}
+
+.experience-timeline-connector {
+  position: relative;
+}
+
+.experience-timeline-connector::before {
+  content: "";
+  position: absolute;
+  left: -2.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-signal) 0%, transparent 100%);
+  opacity: 0;
+  animation: float-up 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
